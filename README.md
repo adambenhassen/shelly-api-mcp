@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Shelly MCP — read-only MCP server for Shelly Cloud energy data" width="100%">
+  <img src="assets/banner.svg" alt="Shelly API MCP — read-only MCP server for Shelly Cloud energy data" width="100%">
 </p>
 
 <p align="center">
