@@ -160,6 +160,12 @@ python live_smoke.py      # paced end-to-end smoke test against the real cloud (
 `live_smoke.py` exercises every tool and underlying endpoint against the live API, paced to respect
 the rate limit, and exits non-zero if any call fails.
 
+## Related
+
+- [**euenergy-mcp**](https://github.com/adambenhassen/euenergy-mcp) — an MCP server exposing
+  European day-ahead electricity prices (ENTSO-E, ~41 bidding zones). Pairs well with this server:
+  your own consumption here, market prices there.
+
 ## Notes & limitations
 
 - **Read-only** by design — no switching, no configuration writes.
