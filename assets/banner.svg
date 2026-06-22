@@ -1,0 +1,43 @@
+<svg width="1280" height="320" viewBox="0 0 1280 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shelly MCP — read-only MCP server for Shelly Cloud energy data">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#1B2336"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="230" x2="0" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22C55E" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#22C55E" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="round"><rect width="1280" height="320" rx="20"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="1280" height="320" fill="url(#bg)"/>
+
+    <!-- faint chart gridlines -->
+    <g stroke="#F8FAFC" stroke-opacity="0.04" stroke-width="1">
+      <line x1="160" y1="0" x2="160" y2="320"/>
+      <line x1="320" y1="0" x2="320" y2="320"/>
+      <line x1="480" y1="0" x2="480" y2="320"/>
+      <line x1="640" y1="0" x2="640" y2="320"/>
+      <line x1="800" y1="0" x2="800" y2="320"/>
+      <line x1="960" y1="0" x2="960" y2="320"/>
+      <line x1="1120" y1="0" x2="1120" y2="320"/>
+    </g>
+
+    <!-- energy sparkline: a daily load curve -->
+    <path d="M64,300 L64,288 L136,284 L208,290 L280,278 L352,260 L424,268 L496,250 L568,272 L640,266 L712,278 L784,256 L856,238 L928,248 L1000,232 L1072,258 L1144,270 L1216,278 L1216,300 Z"
+          fill="url(#spark)"/>
+    <polyline points="64,288 136,284 208,290 280,278 352,260 424,268 496,250 568,272 640,266 712,278 784,256 856,238 928,248 1000,232 1072,258 1144,270 1216,278"
+              fill="none" stroke="#22C55E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- icon tile -->
+    <rect x="64" y="92" width="120" height="120" rx="26" fill="#1E293B" stroke="#22C55E" stroke-opacity="0.55" stroke-width="2"/>
+    <path d="M128,112 L88,160 L124,160 L120,192 L160,144 L124,144 Z" fill="#22C55E"/>
+
+    <!-- wordmark -->
+    <text x="216" y="150" font-family="'JetBrains Mono','SFMono-Regular',ui-monospace,monospace" font-size="62" font-weight="700" fill="#F8FAFC" letter-spacing="-1">Shelly MCP</text>
+    <text x="218" y="192" font-family="Inter,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="23" fill="#94A3B8">Read-only MCP server for Shelly Cloud energy &amp; power data</text>
+    <text x="219" y="228" font-family="'JetBrains Mono','SFMono-Regular',ui-monospace,monospace" font-size="15" fill="#22C55E" letter-spacing="2">MCP  ·  SHELLY CLOUD  ·  ENERGY  ·  READ-ONLY</text>
+  </g>
+</svg>

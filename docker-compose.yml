@@ -1,0 +1,14 @@
+# Read-only Shelly Cloud MCP server, streamable HTTP at http://localhost:3000/mcp.
+# Creds (SHELLY_SERVER, SHELLY_AUTH_KEY) come from secret.env (gitignored).
+services:
+  shelly-mcp:
+    build: .
+    image: shelly-api-mcp
+    restart: unless-stopped
+    env_file: secret.env
+    # Named date ranges are computed in local time, then read by the cloud in the
+    # device timezone — set TZ to the device zone or ranges shift by the UTC offset.
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+    ports:
+      - "${HOST_PORT:-3000}:3000"

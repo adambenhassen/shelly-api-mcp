@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  schedule:
+    - cron: "0 3 * * *" # nightly live smoke, 03:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Unit tests (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.14"] # supported floor + shipped (Docker) version
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt pytest
+      - run: pytest -q
+
+  # Live smoke hits the real Shelly Cloud, so it needs the SHELLY_* secrets. This guard
+  # lets the job skip cleanly (instead of failing) on forks/repos without them, and limits
+  # automatic runs to main, the nightly schedule, and manual dispatch — never on PRs.
+  live-smoke-guard:
+    name: Check live-smoke credentials
+    if: >-
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' &&
+        (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'))
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          AUTH_KEY: ${{ secrets.SHELLY_AUTH_KEY }}
+        run: |
+          if [ -n "$AUTH_KEY" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::SHELLY_AUTH_KEY secret not set — skipping live smoke."
+          fi
+
+  live-smoke:
+    name: Live smoke (real Shelly Cloud)
+    needs: [test, live-smoke-guard]
+    if: needs.live-smoke-guard.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    env:
+      SHELLY_SERVER: ${{ secrets.SHELLY_SERVER }}
+      SHELLY_AUTH_KEY: ${{ secrets.SHELLY_AUTH_KEY }}
+      TZ: Europe/Paris # device timezone — named ranges are computed in local time
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements.txt
+      - run: python live_smoke.py
